@@ -1,0 +1,10 @@
+#!/bin/sh
+uci set luci.main.lang='zh_cn'
+uci set luci.themes.Maofan='/luci-static/maofan'
+uci set luci.themes.Vantage='/luci-static/vantage'
+uci set luci.main.mediaurlbase='/luci-static/maofan'
+uci commit luci
+for service in shadowsocksr openclash vsftpd samba4 vlmcsd; do
+    [ ! -x "/etc/init.d/$service" ] || "/etc/init.d/$service" disable
+done
+exit 0
