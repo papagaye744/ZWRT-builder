@@ -10,12 +10,12 @@ clone() {
 clone fxfall/ZWRT firmware -b "$1"
 cd firmware
 clone huladabang/luci-theme-maofan ../maofan
-clone anothaDev/luci-theme-vantage ../vantage
 clone fw876/helloworld ../helloworld
 mkdir -p package/custom
-cp -r ../maofan/packages/luci-theme-maofan ../vantage/luci-theme-vantage package/custom/
+cp -r ../maofan/packages/{luci-theme-maofan,luci-app-maofan,maofan-data,maofan-stun} package/custom/
 echo "src-link helloworld $base/helloworld" >> feeds.conf.default
 ./scripts/feeds update -a
+sed -i 's/+luci-theme-bootstrap/+luci-theme-maofan/g' feeds/luci/collections/luci-light/Makefile
 ./scripts/feeds install -a
 mkdir -p files/etc/uci-defaults
 install -m755 ../defaults files/etc/uci-defaults/zzzz-sg350h
@@ -27,6 +27,11 @@ if grep -qx CONFIG_RUBY_ENABLE_YJIT=y .config; then
 fi
 cp .config ../result/build.config
 cp feeds.conf.default ../result/
+python3 ../test_themes.py
+if grep -E '^CONFIG_PACKAGE_luci-theme-.*=y$' .config | grep -vx 'CONFIG_PACKAGE_luci-theme-maofan=y'; then
+  echo "::error::Unexpected theme in final configuration"
+  exit 1
+fi
 missing=0
 while read -r line; do
   if ! grep -Fxq "$line" .config; then

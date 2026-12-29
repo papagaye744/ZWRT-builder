@@ -1,7 +1,11 @@
 #!/bin/sh
 uci set luci.main.lang='zh_cn'
 uci set luci.themes.Maofan='/luci-static/maofan'
-uci set luci.themes.Vantage='/luci-static/vantage'
+uci -q delete luci.themes.Vantage
+uci -q delete luci.themes.Bootstrap
+uci -q delete luci.themes.Design
+/etc/init.d/maofan-collector enable
+/etc/init.d/nlbwmon enable
 uci set luci.main.mediaurlbase='/luci-static/maofan'
 uci commit luci
 for service in shadowsocksr openclash vsftpd samba4 vlmcsd; do
