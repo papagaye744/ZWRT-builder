@@ -21,6 +21,10 @@ mkdir -p files/etc/uci-defaults
 install -m755 ../defaults files/etc/uci-defaults/zzzz-sg350h
 cp ../sg350h.config .config
 make defconfig
+if grep -qx CONFIG_RUBY_ENABLE_YJIT=y .config; then
+  echo "::error::Ruby YJIT unexpectedly requires rust/host"
+  exit 1
+fi
 cp .config ../result/build.config
 cp feeds.conf.default ../result/
 missing=0
