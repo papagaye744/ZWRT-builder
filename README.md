@@ -4,7 +4,7 @@
 
 [运行编译](https://github.com/papagaye744/ZWRT-builder/actions/workflows/build.yml) · [下载通过检查的版本](https://github.com/papagaye744/ZWRT-builder/releases)
 
-在 Actions 选择 SG350H → Run workflow，工作流分支保持 main，在 ZWRT source 中选择 master 或 next。每次取构建时的源码，提交号记录在 sources.txt。若软件包缺失或编译失败，请查看对应步骤日志。失败运行的 artifacts 仅用于诊断。
+在 Actions 选择 SG350H → Run workflow，工作流分支保持 main，在 ZWRT source 中默认使用 next，也可手动选择 master。每次取构建时的源码，提交号记录在 sources.txt。若软件包缺失或编译失败，请查看对应步骤日志。失败运行的 artifacts 仅用于诊断。
 
 ## 软件与默认设置
 

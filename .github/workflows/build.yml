@@ -5,8 +5,8 @@ on:
       branch:
         description: ZWRT source
         type: choice
-        options: [master, next]
-        default: master
+        options: [next, master]
+        default: next
 permissions:
   contents: read
 jobs:
