@@ -8,7 +8,7 @@
 
 ## 软件与默认设置
 
-- 中文 LuCI，默认猫饭，在系统设置中可改用 Vantage。保留 LuCI 标准管理、路由、防火墙、日志、软件包和网络工具。
+- 中文 LuCI，只使用猫饭主题，集成猫饭仪表盘、数据采集、STUN 探测和 nlbwmon 流量统计。发布前解包检查仪表盘路由与运行文件。保留 LuCI 标准管理、路由、防火墙、日志、软件包和网络工具。
 - ZTE PON、IPTV、智能 SQM、WireGuard、释放内存和 CPU 调节。CPU 可用频率取决于内核驱动。
 - SSR Plus+、OpenClash、Samba、FTP 和 Vlmcsd 默认关闭。代理内核、订阅和账号需按需配置。
 - USB 存储、ext4、exFAT、FAT。内置 kmod-mtd-rw，不自动加载，也不写入引导分区。
@@ -18,4 +18,4 @@
 
 下载同一版本的镜像和 SHA256SUMS，核对对应文件散列。sysupgrade.bin 用于兼容的 SG350H 系统升级，initramfs.itb 用于内存启动。先备份配置和引导分区，并在设备运行 sysupgrade -T 校验升级镜像。检查失败时停止，不强刷。构建检查不代表已在实机验证光口注册或转发性能。
 
-构建使用上游 LuCI 和软件源，以及 [helloworld](https://github.com/fw876/helloworld)、[猫饭](https://github.com/huladabang/luci-theme-maofan)、[Vantage](https://github.com/anothaDev/luci-theme-vantage)。各组件遵守各自许可。
+构建使用上游 LuCI 和软件源，以及 [helloworld](https://github.com/fw876/helloworld)、[猫饭](https://github.com/huladabang/luci-theme-maofan)。各组件遵守各自许可。
