@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,sys
 required = {"luci-theme-maofan","luci-app-maofan","maofan-data","maofan-stun","nlbwmon"}
-config = Path("sg350h.config").read_text()
+config = Path(__file__).resolve().with_name("sg350h.config").read_text()
 selected = {s[15:-2] for s in config.splitlines() if s.startswith("CONFIG_PACKAGE_") and s.endswith("=y")}
 def verify(packages):
     missing = required - packages
