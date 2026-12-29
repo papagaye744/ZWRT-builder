@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base=$PWD
+case "$1" in master|next) ;; *) exit 2;; esac
+mkdir -p result
+clone() {
+  git clone --depth 1 "${@:3}" "https://github.com/$1.git" "$2"
+  echo "$1 $(git -C "$2" rev-parse HEAD)" >> "$base/result/sources.txt"
+}
+clone fxfall/ZWRT firmware -b "$1"
+cd firmware
+clone huladabang/luci-theme-maofan ../maofan
+clone anothaDev/luci-theme-vantage ../vantage
+clone fw876/helloworld ../helloworld
+mkdir -p package/custom
+cp -r ../maofan/packages/luci-theme-maofan ../vantage/luci-theme-vantage package/custom/
+echo "src-link helloworld $base/helloworld" >> feeds.conf.default
+./scripts/feeds update -a
+./scripts/feeds install -a
+mkdir -p files/etc/uci-defaults
+install -m755 ../defaults files/etc/uci-defaults/zzzz-sg350h
+cp ../sg350h.config .config
+make defconfig
+cp .config ../result/build.config
+cp feeds.conf.default ../result/
+missing=0
+while read -r line; do
+  if ! grep -Fxq "$line" .config; then
+    echo "::error::Missing $line"
+    missing=1
+  fi
+done < <(grep '=y$' ../sg350h.config)
+exit "$missing"
